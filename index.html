@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171719" />
+    <meta name="description" content="Discover Mongolia. Find your journey. Explore tours, local culture and the extraordinary landscapes of Mongolia with Nomad Journey." />
+    <meta property="og:title" content="Nomad Journey — Discover Mongolia. Find your journey." />
+    <meta property="og:description" content="Locally minded travel inspiration, trip planning tools and destination guides for Mongolia." />
+    <meta property="og:type" content="website" />
+    <title>Nomad Journey — Discover Mongolia. Find your journey.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Playfair+Display:wght@500;600;650;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <button class="icon-button menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="side-menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <a class="brand" href="#home" aria-label="Nomad Journey home">
+        <svg class="brand-mark" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+          <path d="M23 3.5 41 13.8v18.4L23 42.5 5 32.2V13.8L23 3.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="m23 10 3.1 9.1 9.1 3.2-9.1 3.1-3.1 9.1-3.2-9.1-9.1-3.1 9.1-3.2L23 10Z" fill="currentColor"/>
+          <circle cx="23" cy="23" r="2.4" fill="#FF7040"/>
+        </svg>
+        <span class="brand-type">NOMAD <span>JOURNEY</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#tours" data-i18n="navTours">Tours</a>
+        <a class="nav-link" href="#destinations" data-i18n="navDestinations">Destinations</a>
+        <a class="nav-link" href="#travel-styles" data-i18n="navStyles">Travel styles</a>
+        <a class="nav-link" href="#map" data-i18n="navMap">Map</a>
+        <a class="nav-link" href="#stay" data-i18n="navStay">Stay &amp; eat</a>
+        <a class="nav-link" href="#guide" data-i18n="navGuide">Travel guide</a>
+        <a class="nav-link nav-deals" href="#deals">Deals</a>
+      </nav>
+      <button class="header-search" id="header-search" type="button" aria-label="Search destinations"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.6" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 3.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <label class="header-select-label" aria-label="Language"><span class="sr-only">Language</span><select id="language-select"><option value="en">EN</option><option value="mn">MN</option><option value="ko">KO</option><option value="zh">ZH</option></select></label>
+      <label class="header-select-label currency-select-label" aria-label="Currency"><span class="sr-only">Currency</span><select id="currency-select"><option value="MNT">MNT</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="CNY">CNY</option><option value="KRW">KRW</option></select></label>
+      <button class="account-button" data-open-auth="login">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="6.3" r="3.15" stroke="currentColor" stroke-width="1.5"/><path d="M3.9 16.3a6.1 6.1 0 0 1 12.2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="signIn">Sign in</span>
+      </button>
+      <a class="nav-plan-button" href="#planner" data-i18n="planTrip">Plan my trip</a>
+    </header>
+
+    <div class="page-scrim" data-close-menu></div>
+    <aside class="side-menu" id="side-menu" aria-label="Explore menu" aria-hidden="true">
+      <div class="side-menu-top"><a class="brand" href="#home"><svg class="brand-mark" viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M23 3.5 41 13.8v18.4L23 42.5 5 32.2V13.8L23 3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m23 10 3.1 9.1 9.1 3.2-9.1 3.1-3.1 9.1-3.2-9.1-9.1-3.1 9.1-3.2L23 10Z" fill="currentColor"/></svg><span class="brand-type">NOMAD <span>JOURNEY</span></span></a><button class="icon-button close-menu" aria-label="Close navigation menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+      <p class="menu-eyebrow">GO WHERE YOU FEEL</p>
+      <nav class="side-nav">
+        <a href="#tours"><span class="side-icon">↗</span>Tours<span class="side-arrow">↗</span></a>
+        <a href="#destinations"><span class="side-icon">✳</span>Destinations<span class="side-arrow">↗</span></a>
+        <a href="#travel-styles"><span class="side-icon">✺</span>Travel styles<span class="side-arrow">↗</span></a>
+        <a href="#map"><span class="side-icon">⌖</span>Explore map<span class="side-arrow">↗</span></a>
+        <a href="#stay"><span class="side-icon">⌂</span>Stay &amp; eat<span class="side-arrow">↗</span></a>
+        <a href="#planner"><span class="side-icon">▦</span>Trip planner<span class="side-arrow">↗</span></a>
+        <a href="#guide"><span class="side-icon">◈</span>Travel guide<span class="side-arrow">↗</span></a>
+        <a href="#journal"><span class="side-icon">✎</span>Journal<span class="side-arrow">↗</span></a>
+      </nav>
+      <div class="menu-note"><span class="live-dot"></span> Made for the curious, by the local.</div>
+    </aside>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-photo"></div>
+        <div class="hero-wash"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> MONGOLIA · LOCAL KNOWLEDGE · YOUR JOURNEY</div>
+            <h1 data-i18n-html="heroTitle">Explore Mongolia<br />with those who know<br /><em>every horizon.</em></h1>
+            <p class="hero-description" data-i18n="heroDescription">From the Gobi to the Altai, find ideas shaped by local knowledge, cultural depth, and unforgettable landscapes.</p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="#planner"><span data-i18n="planTrip">Plan my trip</span> <span aria-hidden="true">↗</span></a>
+              <a class="hero-text-link" href="#tours"><span class="play-icon">▶</span> <span data-i18n="navTours">Explore tours</span></a>
+            </div>
+          </div>
+          <form class="journey-finder" id="journey-finder">
+            <span class="finder-kicker"><span class="live-dot"></span> START SOMEWHERE</span>
+            <h2 data-i18n="finderTitle">Find your perfect journey.</h2>
+            <label for="finder-destination">DESTINATION</label>
+            <select id="finder-destination"><option value="all">Surprise me</option><option value="gobi">Gobi Desert</option><option value="khuvsgul">Khuvsgul Lake</option><option value="terelj">Terelj National Park</option><option value="altai">Altai Mountains</option><option value="orkhon">Orkhon Valley</option><option value="kharkhorin">Kharkhorin</option><option value="ulaanbaatar">Ulaanbaatar</option></select>
+            <div class="finder-fields"><div><label for="finder-duration">HOW LONG</label><select id="finder-duration"><option value="all">Any duration</option><option value="1-3">1–3 days</option><option value="4-7">4–7 days</option><option value="8-14">8–14 days</option><option value="15+">15+ days</option></select></div><div><label for="finder-style">YOUR STYLE</label><select id="finder-style"><option value="all">Anything goes</option><option value="Adventure">Adventure</option><option value="Cultural">Cultural</option><option value="Luxury">Luxury</option><option value="Family">Family</option><option value="Nature">Nature</option><option value="Photography">Photography</option></select></div></div>
+            <button class="button button-gold finder-submit" type="submit"><span data-i18n="finderButton">Find matching journeys</span> <span>↗</span></button>
+            <p class="finder-disclaimer">Ideas, not live availability. Every journey needs a local conversation.</p>
+          </form>
+          <div class="hero-bottom">
+            <div class="hero-stats"><div><strong>1.56m</strong><span>km² of open country</span></div><div><strong>4</strong><span>beautifully distinct seasons</span></div><div><strong>∞</strong><span>ways to find your horizon</span></div></div>
+            <div class="hero-location"><span class="location-pip"></span> MONGOLIA · 47°55′N 106°55′E <span class="location-rule"></span> YOUR ADVENTURE, YOUR PACE</div>
+          </div>
+        </div>
+        <a class="scroll-hint" href="#discover" aria-label="Scroll to discover"><span></span> SCROLL TO FIND YOUR WAY</a>
+      </section>
+
+      <section class="welcome section-wrap" id="discover">
+        <div class="welcome-overline"><span>THE BEAUTY OF WIDE OPEN</span><span class="overline-rule"></span><span>EST. UNDER A BILLION STARS</span></div>
+        <div class="welcome-grid">
+          <h2>A different kind<br />of <em>somewhere.</em></h2>
+          <div class="welcome-body"><p>Here, the road runs out before the adventure does. Mongolia is a country of nomadic hearts, far horizons and the kind of welcome you don’t forget.</p><a class="inline-link" href="#about">A little about us <span>↗</span></a></div>
+          <div class="welcome-stats">
+            <div><strong>1.56<span>m</span></strong><span>sq. km to roam</span></div>
+            <div><strong>∞</strong><span>ways to get lost</span></div>
+            <div><strong>1</strong><span>very big sky</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="destinations section-wrap" id="destinations">
+        <div class="section-heading">
+          <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THE PLACES THAT CALL</div><h2>Out there is <em>everything.</em></h2><p>From the dunes down south to the mountains on the edge of the world.</p></div>
+          <a class="inline-link explore-all" href="#map">Explore the map <span>↗</span></a>
+        </div>
+        <div class="destination-tools">
+          <div class="destination-filters" role="group" aria-label="Filter destinations">
+            <button class="filter-chip selected" data-filter="all">All places <span>15</span></button>
+            <button class="filter-chip" data-filter="desert">Desert</button>
+            <button class="filter-chip" data-filter="lakes">Lakes</button>
+            <button class="filter-chip" data-filter="mountains">Mountains</button>
+            <button class="filter-chip" data-filter="culture">Culture</button>
+          </div>
+          <label class="search-box" for="place-search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.6" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 3.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="place-search" type="search" placeholder="Find your somewhere" autocomplete="off" /><kbd>↵</kbd></label>
+        </div>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+        <div class="destination-grid" id="destination-grid"></div>
+        <div class="no-results" id="no-results" hidden><span>✳</span><p>No places found just yet.</p><button class="inline-link clear-search">Clear your search <span>↗</span></button></div>
+        <div class="destination-bottom"><span>THE COUNTRY'S BIG. YOUR ADVENTURE IS YOURS.</span><a href="#map" class="inline-link">Find them all on the map <span>↗</span></a></div>
+      </section>
+
+      <section class="platform-section tours-section section-wrap" id="tours">
+        <div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> JOURNEY IDEAS · BUILT AROUND YOU</div><h2>Find the right <em>way out.</em></h2><p>Explore sample itineraries. Real operators, live dates and final prices need to be confirmed directly.</p></div><span class="demo-badge">CONCEPT ITINERARIES · NOT LIVE OFFERS</span></div>
+        <div class="tour-filter-row"><label>STYLE <select id="tour-style-filter"><option value="all">All styles</option><option>Adventure</option><option>Cultural</option><option>Luxury</option><option>Family</option><option>Nature</option><option>Photography</option><option>Horseback</option><option>Wildlife</option><option>Winter</option><option>Desert expedition</option><option>Nomadic life</option></select></label><label>DESTINATION <select id="tour-destination-filter"><option value="all">Everywhere</option><option value="gobi">Gobi Desert</option><option value="khuvsgul">Khuvsgul Lake</option><option value="terelj">Terelj</option><option value="altai">Altai</option><option value="orkhon">Orkhon Valley</option><option value="kharkhorin">Kharkhorin</option><option value="khentii">Khentii</option><option value="ulaanbaatar">Ulaanbaatar</option></select></label><label>DURATION <select id="tour-duration-filter"><option value="all">Any length</option><option value="1-3">1–3 days</option><option value="4-7">4–7 days</option><option value="8-14">8–14 days</option><option value="15+">15+ days</option></select></label><button class="clear-tours" type="button">Clear filters ↺</button></div>
+        <div class="tour-grid" id="tour-grid">
+          <article class="tour-card" data-tour-name="Steppe to the dunes" data-style="Adventure" data-destination="gobi" data-duration="8-14" data-duration-days="10" data-activity="desert" data-image="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"><div class="tour-image"></div><span class="tour-index">01 / SOUTHERN LOOP</span><div class="tour-card-content"><span class="tour-style">ADVENTURE · DESERT EXPEDITION</span><h3>Steppe to the dunes</h3><p>Trace open country toward the Gobi with time for the journey, not just the destination.</p><div class="tour-meta"><span>10 days · concept itinerary</span><span>Price on request</span></div><div class="tour-actions"><button class="tour-compare-toggle" type="button" aria-pressed="false">＋ Compare</button><button class="button button-dark tour-enquiry" type="button">Enquire <span>↗</span></button></div></div></article>
+          <article class="tour-card" data-tour-name="Blue water, northern sky" data-style="Nature" data-destination="khuvsgul" data-duration="4-7" data-duration-days="6" data-activity="lake" data-image="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"><div class="tour-image"></div><span class="tour-index">02 / THE NORTH</span><div class="tour-card-content"><span class="tour-style">NATURE · LAKE COUNTRY</span><h3>Blue water, northern sky</h3><p>A slower lakeside escape; ask local hosts about current access and seasonal activities.</p><div class="tour-meta"><span>6 days · concept itinerary</span><span>Price on request</span></div><div class="tour-actions"><button class="tour-compare-toggle" type="button" aria-pressed="false">＋ Compare</button><button class="button button-dark tour-enquiry" type="button">Enquire <span>↗</span></button></div></div></article>
+          <article class="tour-card" data-tour-name="The old capital and the valley" data-style="Cultural" data-destination="orkhon" data-duration="4-7" data-duration-days="5" data-activity="heritage" data-image="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"><div class="tour-image"></div><span class="tour-index">03 / HEARTLAND</span><div class="tour-card-content"><span class="tour-style">CULTURE · LIVING HISTORY</span><h3>The old capital &amp; the valley</h3><p>Make room for monasteries, wide country and conversations along the way.</p><div class="tour-meta"><span>5 days · concept itinerary</span><span>Price on request</span></div><div class="tour-actions"><button class="tour-compare-toggle" type="button" aria-pressed="false">＋ Compare</button><button class="button button-dark tour-enquiry" type="button">Enquire <span>↗</span></button></div></div></article>
+          <article class="tour-card" data-tour-name="High trails of the Altai" data-style="Adventure" data-destination="altai" data-duration="15+" data-duration-days="15" data-activity="mountain" data-image="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"><div class="tour-image"></div><span class="tour-index">04 / FAR WEST</span><div class="tour-card-content"><span class="tour-style">ADVENTURE · HIGH COUNTRY</span><h3>High trails of the Altai</h3><p>A demanding, remote journey. Discuss permits, guides, fitness and current conditions first.</p><div class="tour-meta"><span>15 days · concept itinerary</span><span>Price on request</span></div><div class="tour-actions"><button class="tour-compare-toggle" type="button" aria-pressed="false">＋ Compare</button><button class="button button-dark tour-enquiry" type="button">Enquire <span>↗</span></button></div></div></article>
+          <article class="tour-card" data-tour-name="A gentle introduction to Mongolia" data-style="Family" data-destination="terelj" data-duration="1-3" data-duration-days="3" data-activity="family" data-image="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"><div class="tour-image"></div><span class="tour-index">05 / NEAR THE CITY</span><div class="tour-card-content"><span class="tour-style">FAMILY · OPEN COUNTRY</span><h3>A gentle introduction</h3><p>Take a few days to ease into open landscapes, local rhythms and the road beyond town.</p><div class="tour-meta"><span>3 days · concept itinerary</span><span>Price on request</span></div><div class="tour-actions"><button class="tour-compare-toggle" type="button" aria-pressed="false">＋ Compare</button><button class="button button-dark tour-enquiry" type="button">Enquire <span>↗</span></button></div></div></article>
+          <article class="tour-card" data-tour-name="Nomad life, up close" data-style="Cultural" data-destination="kharkhorin" data-duration="8-14" data-duration-days="8" data-activity="nomadic" data-image="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"><div class="tour-image"></div><span class="tour-index">06 / SLOW TRAVEL</span><div class="tour-card-content"><span class="tour-style">CULTURE · HOMESTAY CONCEPT</span><h3>Nomad life, up close</h3><p>A respectful, locally hosted journey. Ask about consent, expectations and what is included.</p><div class="tour-meta"><span>8 days · concept itinerary</span><span>Price on request</span></div><div class="tour-actions"><button class="tour-compare-toggle" type="button" aria-pressed="false">＋ Compare</button><button class="button button-dark tour-enquiry" type="button">Enquire <span>↗</span></button></div></div></article>
+        </div>
+        <p class="empty-state" id="tour-empty" hidden>No sample itineraries match those filters. Try a different combination.</p>
+        <div class="compare-panel" id="compare-panel" hidden><div class="compare-heading"><div><span class="demo-badge">SIDE-BY-SIDE · SAMPLE ONLY</span><h3>Compare your shortlist</h3></div><button class="text-button" id="clear-compare" type="button">Clear comparison</button></div><div class="compare-grid" id="compare-grid"></div></div>
+      </section>
+
+      <section class="style-section section-wrap" id="travel-styles">
+        <div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THERE IS NO ONE WAY TO GO</div><h2>Choose your kind of <em>road.</em></h2><p>Pick a feeling. We’ll show the sample journeys that start there.</p></div></div>
+        <div class="style-grid">
+          <button class="style-card" data-style="Adventure"><span>01</span><strong>Adventure<br>&amp; exploration</strong><i>↗</i></button><button class="style-card" data-style="Cultural"><span>02</span><strong>Nomadic culture</strong><i>↗</i></button><button class="style-card" data-style="Luxury"><span>03</span><strong>Slow &amp; considered</strong><i>↗</i></button><button class="style-card" data-style="Family"><span>04</span><strong>Family journeys</strong><i>↗</i></button><button class="style-card" data-style="Nature"><span>05</span><strong>Wild places</strong><i>↗</i></button><button class="style-card" data-style="Photography"><span>06</span><strong>Photography</strong><i>↗</i></button><button class="style-card" data-style="Cultural"><span>07</span><strong>History &amp; heritage</strong><i>↗</i></button><button class="style-card" data-style="Cultural"><span>08</span><strong>Food &amp; people</strong><i>↗</i></button><button class="style-card" data-style="Adventure"><span>09</span><strong>Winter journeys</strong><i>↗</i></button>
+        </div>
+      </section>
+
+      <section class="map-section" id="map">
+        <div class="map-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A WHOLE COUNTRY, OPEN WIDE</div>
+          <h2>Take the<br /><em>long way.</em></h2>
+          <p>Every pin is a possibility. Zoom in, follow your curiosity, and start putting the pieces of your own trip together.</p>
+          <div class="map-legend"><span><i class="legend-dot nature-dot"></i> Nature &amp; destinations</span><span><i class="legend-dot culture-dot"></i> Culture &amp; museums</span><span><i class="legend-dot city-dot"></i> Food, stays &amp; shops</span><span>OpenStreetMap named listings near Ulaanbaatar load when available.</span></div>
+          <label class="map-search-label">SEARCH THE MAP<input id="map-search" type="search" placeholder="Search named places…" /></label><div class="map-filter" role="group" aria-label="Filter map markers"><button type="button" class="map-filter-chip selected" data-map-filter="all">All pins</button><button type="button" class="map-filter-chip selected" data-map-filter="nature">Nature</button><button type="button" class="map-filter-chip selected" data-map-filter="culture">Culture</button><button type="button" class="map-filter-chip selected" data-map-filter="food">Food &amp; cafés</button><button type="button" class="map-filter-chip selected" data-map-filter="stay">Stays</button><button type="button" class="map-filter-chip selected" data-map-filter="shop">Shopping</button><button type="button" class="map-filter-chip selected" data-map-filter="transport">Transport</button></div><p class="map-listing-status" id="map-listing-status" aria-live="polite">Static destination pins · loading named OpenStreetMap listings near the capital…</p>
+          <form id="map-route-form" class="map-route-form"><label for="route-destination">ROUTE PLANNER <select id="route-destination" required></select></label><button type="submit" aria-label="Open route directions">↗</button></form><p class="map-route-result" id="map-route-result" aria-live="polite"></p>
+          <a href="#destinations" class="button button-outline">Browse all destinations <span>↗</span></a>
+          <div class="map-coordinates">46°51′N &nbsp; 103°50′E <span>·</span> MONGOLIA, EARTH</div>
+        </div>
+        <div class="map-frame">
+          <div id="mongolia-map" role="application" aria-label="Interactive map of Mongolia with destination markers"></div>
+          <div class="map-badge"><span class="live-dot"></span> YOUR MAP, YOUR RULES</div>
+          <div class="map-attribution-note">TAKE THE ROAD LESS TRAVELLED</div>
+        </div>
+      </section>
+
+      <section class="experiences section-wrap" id="experiences">
+        <div class="section-heading experience-heading">
+          <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> COLLECT MOMENTS, NOT CHECKLISTS</div><h2>More than a <em>place.</em></h2><p>Some of the best things don’t come with a pin on the map.</p></div>
+          <a href="#places" class="inline-link explore-all">Find your own thing <span>↗</span></a>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card experience-large" data-reveal>
+            <div class="experience-photo" style="--experience-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85')"></div><span class="experience-number">01 / UNHURRIED</span><div class="experience-content"><span>THE GREAT OUTDOORS</span><h3>Sleep under a<br />million-star sky.</h3><a href="#destinations" class="round-arrow" aria-label="Explore stargazing experiences">↗</a></div>
+          </article>
+          <article class="experience-card experience-tall" data-reveal>
+            <div class="experience-photo" style="--experience-image:url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=85')"></div><span class="experience-number">02 / SHARED</span><div class="experience-content"><span>PEOPLE &amp; CULTURE</span><h3>A table with<br />no strangers.</h3><a href="#culture" class="round-arrow" aria-label="Explore Mongolian culture">↗</a></div>
+          </article>
+          <article class="experience-card experience-short" data-reveal>
+            <div class="experience-photo" style="--experience-image:url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1000&q=85')"></div><span class="experience-number">03 / IN MOTION</span><div class="experience-content"><span>FOLLOW THE HORIZON</span><h3>Go where the<br />trail takes you.</h3><a href="#map" class="round-arrow" aria-label="Explore trails on the map">↗</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="local-section" id="places">
+        <div class="local-visual"><div class="local-image"></div><div class="local-image-label"><span>Ulaanbaatar</span><span>47°55′N 106°55′E</span></div><div class="local-floating-note"><span class="note-spark">✳</span><span>It’s not just<br />a jumping-off point.</span></div></div>
+        <div class="local-copy">
+          <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF IN BETWEEN</div>
+          <h2>City lights.<br /><em>Local lives.</em></h2>
+          <p>Take a breath between adventures. Ulaanbaatar has a rhythm of its own: a little wild, wonderfully warm, and full of places worth finding.</p>
+          <div class="local-categories"><a href="#food" class="local-category"><span class="local-category-icon">⌂</span><span><strong>Eat &amp; drink</strong><small>Little cafés. Big hospitality.</small></span><span class="local-arrow">↗</span></a><a href="#culture" class="local-category"><span class="local-category-icon">◈</span><span><strong>Culture &amp; history</strong><small>The stories behind the steppe.</small></span><span class="local-arrow">↗</span></a><a href="#shopping" class="local-category"><span class="local-category-icon">✳</span><span><strong>City &amp; shopping</strong><small>Modern life, nomad spirit.</small></span><span class="local-arrow">↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="city-guide section-wrap" id="culture">
+        <div class="section-heading">
+          <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THE CITY HAS STORIES, TOO</div><h2>Get to know <em>the neighbourhood.</em></h2><p>Bookmark-worthy places in the capital and the stories all around it.</p></div>
+          <div class="city-arrows"><button class="carousel-button city-prev" aria-label="Show previous places">←</button><button class="carousel-button city-next" aria-label="Show more places">→</button></div>
+        </div>
+        <div class="city-scroll" id="city-scroll">
+          <article class="city-card" id="shopping" data-searchable="shangri-la centre shopping dining ub mall"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=760&q=80" alt="Ulaanbaatar city at twilight" loading="lazy" /><div class="city-card-body"><span class="city-tag">CITY LIFE · ULAANBAATAR</span><h3>Shangri-La Centre</h3><p>A modern city favourite. Shops, good food and an easy place to reset.</p><a class="inline-link" href="https://maps.google.com/?q=Shangri-La+Centre+Ulaanbaatar" target="_blank" rel="noopener noreferrer">Find your way there <span>↗</span></a></div></article>
+          <article class="city-card" data-searchable="national museum mongolia history culture museum"><img src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=760&q=80" alt="Historic Mongolian Buddhist temple" loading="lazy" /><div class="city-card-body"><span class="city-tag">HISTORY · CENTRAL ULAANBAATAR</span><h3>National Museum of Mongolia</h3><p>Step into the remarkable, many-layered story of the land of the eternal blue sky.</p><a class="inline-link" href="https://maps.google.com/?q=National+Museum+of+Mongolia" target="_blank" rel="noopener noreferrer">Find your way there <span>↗</span></a></div></article>
+          <article class="city-card" data-searchable="gandantegchinlen monastery temple culture ulaanbaatar"><img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=760&q=80" alt="Traditional Buddhist temple surrounded by greenery" loading="lazy" /><div class="city-card-body"><span class="city-tag">CULTURE · ULAANBAATAR</span><h3>Gandantegchinlen Monastery</h3><p>A living Buddhist monastery, and a quietly wonderful window into local spiritual life.</p><a class="inline-link" href="https://maps.google.com/?q=Gandantegchinlen+Monastery" target="_blank" rel="noopener noreferrer">Find your way there <span>↗</span></a></div></article>
+          <article class="city-card" data-searchable="bogd khan winter palace museum culture history"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=760&q=80" alt="Ornate historic wooden architecture" loading="lazy" /><div class="city-card-body"><span class="city-tag">HERITAGE · ULAANBAATAR</span><h3>Bogd Khan Winter Palace</h3><p>Explore the home and treasures of Mongolia’s last spiritual and temporal ruler.</p><a class="inline-link" href="https://maps.google.com/?q=Bogd+Khan+Winter+Palace" target="_blank" rel="noopener noreferrer">Find your way there <span>↗</span></a></div></article>
+          <article class="city-card" data-searchable="blue sky tower coffee cafe food ulaanbaatar"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=760&q=80" alt="Warm independent city cafe" loading="lazy" /><div class="city-card-body"><span class="city-tag">COFFEE · CITY CENTRE</span><h3>A slower kind of city morning</h3><p>Take the long breakfast. Independent coffee shops are tucked into every corner.</p><a class="inline-link" href="https://maps.google.com/?q=coffee+shops+Ulaanbaatar" target="_blank" rel="noopener noreferrer">Find a local café <span>↗</span></a></div></article>
+          <article class="city-card" data-searchable="modern art museum art ulaanbaatar gallery zanabazar"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=760&q=80" alt="Artwork in a quiet contemporary art gallery" loading="lazy" /><div class="city-card-body"><span class="city-tag">ART · ULAANBAATAR</span><h3>Zanabazar Fine Arts Museum</h3><p>A beautiful introduction to Mongolia’s visual heritage, from sacred art to modern work.</p><a class="inline-link" href="https://maps.google.com/?q=Zanabazar+Fine+Arts+Museum" target="_blank" rel="noopener noreferrer">Find your way there <span>↗</span></a></div></article>
+        </div>
+      </section>
+
+      <section class="stay-section section-wrap" id="stay">
+        <div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> GOOD PLACES TO LAND</div><h2>Stay a while. <em>Eat well.</em></h2><p>Explore starting points and verify availability, prices and opening times directly with each place.</p></div><span class="demo-badge">DIRECTORY IDEAS · NO VERIFIED REVIEWS</span></div>
+        <div class="stay-tabs" role="tablist" aria-label="Browse local listings"><button class="stay-tab selected" type="button" data-stay-category="stay">Stay</button><button class="stay-tab" type="button" data-stay-category="eat">Eat &amp; drink</button><button class="stay-tab" type="button" data-stay-category="shop">Shopping</button></div>
+        <div class="stay-grid">
+          <article class="stay-card" data-listing="stay" data-searchable="ger camp ger camps accommodation countryside family stay"><div class="stay-card-icon">⌂</div><span class="stay-tag">SLEEP CLOSE TO THE STEPPE</span><h3>Ger camps &amp; local stays</h3><p>Look for seasonal ger camps near the places you plan to visit. Facilities, access and comfort vary—ask before booking.</p><a href="https://www.google.com/maps/search/ger+camps+Mongolia" target="_blank" rel="noopener noreferrer" class="inline-link">Search current listings <span>↗</span></a></article>
+          <article class="stay-card" data-listing="stay" data-searchable="ulaanbaatar hotels guesthouses boutique accommodation"><div class="stay-card-icon">⌂</div><span class="stay-tag">A BASE IN THE CAPITAL</span><h3>Hotels &amp; guesthouses</h3><p>Compare recent location-specific listings, cancellation terms and guest feedback on established booking platforms.</p><a href="https://www.google.com/maps/search/hotels+Ulaanbaatar" target="_blank" rel="noopener noreferrer" class="inline-link">Search current listings <span>↗</span></a></article>
+          <article class="stay-card" data-listing="eat" data-searchable="traditional Mongolian restaurants buuz khuushuur food"><div class="stay-card-icon">♨</div><span class="stay-tag">TRADITIONAL TABLES</span><h3>Try a local favourite</h3><p>Ask what is in season and let your host recommend regional dishes. Menus and dietary options change by venue.</p><a href="https://www.google.com/maps/search/Mongolian+restaurants+Ulaanbaatar" target="_blank" rel="noopener noreferrer" class="inline-link">Explore restaurants <span>↗</span></a></article>
+          <article class="stay-card" data-listing="eat" data-searchable="cafes bakeries coffee Ulaanbaatar Mongolian food"><div class="stay-card-icon">☕</div><span class="stay-tag">COFFEE &amp; A SLOW START</span><h3>Cafés &amp; bakeries</h3><p>Find independent coffee shops in Ulaanbaatar and check their current hours before setting off.</p><a href="https://www.google.com/maps/search/cafes+Ulaanbaatar" target="_blank" rel="noopener noreferrer" class="inline-link">Find a café <span>↗</span></a></article>
+          <article class="stay-card" data-listing="shop" data-searchable="Shangri-La Centre Mall shopping Ulaanbaatar"><div class="stay-card-icon">✳</div><span class="stay-tag">CITY-CENTRE SHOPPING</span><h3>Shangri-La Centre</h3><p>A contemporary shopping, dining and entertainment complex in Ulaanbaatar. Confirm store hours locally.</p><a href="https://www.google.com/maps/search/Shangri-La+Centre+Ulaanbaatar" target="_blank" rel="noopener noreferrer" class="inline-link">View current directions <span>↗</span></a></article>
+          <article class="stay-card" data-listing="shop" data-searchable="State Department Store Ikh Delguur shopping local market souvenirs"><div class="stay-card-icon">◈</div><span class="stay-tag">A CLASSIC CITY STOP</span><h3>State Department Store</h3><p>Browse a well-known central department store; check local listings for current services and opening hours.</p><a href="https://www.google.com/maps/search/State+Department+Store+Ulaanbaatar" target="_blank" rel="noopener noreferrer" class="inline-link">View current directions <span>↗</span></a></article>
+        </div>
+      </section>
+
+      <section class="food-strip" id="food">
+        <div class="food-strip-heading"><div class="eyebrow"><span class="eyebrow-line"></span> COME HUNGRY, LEAVE HAPPY</div><h2>Pull up <em>a chair.</em></h2><p>A few good starting points for wherever the day takes you.</p></div>
+        <div class="food-strip-items">
+          <a class="food-item" href="https://maps.google.com/?q=restaurants+Ulaanbaatar" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Local cooking</strong><span>Comfort food, Mongolian style <i>↗</i></span></a>
+          <a class="food-item" href="https://maps.google.com/?q=coffee+shops+Ulaanbaatar" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Good coffee</strong><span>A little fuel for the road <i>↗</i></span></a>
+          <a class="food-item" href="https://maps.google.com/?q=Khuvsgul+restaurant+Mongolia" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Out-of-town tables</strong><span>The best views come hungry <i>↗</i></span></a>
+        </div>
+      </section>
+
+      <section class="planning-section section-wrap">
+        <div class="planning-inner">
+          <div class="planning-text"><div class="eyebrow"><span class="eyebrow-line"></span> A FEW NOTES FOR THE ROAD</div><h2>Come as you are.<br /><em>Leave a little different.</em></h2><p>The best adventures are the ones you feel ready for. Here are a few small things that make a big difference.</p><a class="button button-light" href="#destinations">Start with a place <span>↗</span></a></div>
+          <div class="planning-notes">
+            <article><span class="planning-icon">☼</span><div><h3>Pick your season</h3><p>June to August is the warm, open-road favourite. Winter rewards the intrepid with extraordinary quiet.</p></div></article>
+            <article><span class="planning-icon">⌖</span><div><h3>Give yourself time</h3><p>Distances are honest out here. Slow travel is not a compromise — it is the whole point.</p></div></article>
+            <article><span class="planning-icon">✳</span><div><h3>Follow local wisdom</h3><p>Be a gracious guest. Ask first, tread gently, and you'll find the warmest welcome.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="planner-section section-wrap" id="planner">
+        <div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> MAKE ROOM FOR THE DETOURS</div><h2>Your journey, <em>day by day.</em></h2><p>Build a simple itinerary in this browser. Your draft stays on this device until you share or print it.</p></div><span class="local-save-status"><i></i> SAVES ON THIS DEVICE</span></div>
+        <div class="planner-layout">
+          <div class="planner-builder">
+            <div class="planner-dates"><label>ARRIVE<input id="trip-arrival" type="date" /></label><label>DEPART<input id="trip-departure" type="date" /></label><label>TRAVELLERS<input id="trip-travelers" type="number" min="1" max="30" value="2" /></label></div>
+            <form id="itinerary-form" class="itinerary-form"><label>DESTINATION<select id="itinerary-destination" required></select></label><label>ACTIVITY<input id="itinerary-activity" maxlength="120" placeholder="e.g. Visit the monastery" required /></label><label>DAY<input id="itinerary-day" type="number" min="1" max="90" value="1" required /></label><label>STAY<select id="itinerary-stay"><option value="">Not planned</option><option>Ger camp · idea</option><option>Guesthouse · idea</option><option>Hotel · idea</option><option>Local host · idea</option></select></label><label>TRANSPORT<select id="itinerary-transport"><option value="">Not planned</option><option>Private driver · idea</option><option>Domestic flight · idea</option><option>Train · idea</option><option>Local guide · idea</option></select></label><button class="button button-dark" type="submit">Add to my days <span>＋</span></button></form>
+            <label class="notes-label" for="trip-notes">NOTES FOR THE ROAD<textarea id="trip-notes" maxlength="1000" placeholder="Questions to ask your local guide, places to remember…"></textarea></label>
+            <div class="planner-actions"><button class="button button-gold" id="save-itinerary" type="button">Save this draft <span>↗</span></button><button class="button button-outline-dark" id="share-itinerary" type="button">Share</button><button class="button button-outline-dark" id="print-itinerary" type="button">Print / PDF</button><button class="text-button" id="clear-itinerary" type="button">Start again</button></div>
+            <p class="form-feedback" id="planner-feedback" aria-live="polite"></p>
+          </div>
+          <aside class="itinerary-board"><div class="itinerary-board-title"><span>YOUR WORKING ITINERARY</span><strong id="itinerary-count">No days planned yet</strong></div><div id="itinerary-list" class="itinerary-list"></div><div class="itinerary-empty" id="itinerary-empty">Your first pin in the map can be a place, a meal or a free afternoon.</div></aside>
+        </div>
+      </section>
+
+      <section class="budget-section section-wrap" id="budget">
+        <div class="budget-intro"><div class="eyebrow"><span class="eyebrow-line"></span> MAKE THE NUMBERS YOUR OWN</div><h2>A first-pass <em>budget.</em></h2><p>Planning estimates only—not supplier quotes. Replace every sample amount with current prices before booking.</p><span class="demo-badge light-demo-badge">EDITABLE DEMONSTRATION VALUES · NOT A QUOTE</span></div>
+        <div class="budget-workspace">
+          <div class="budget-inputs">
+            <label>TRAVELLERS<input id="budget-travelers" type="number" min="1" max="30" value="2" /></label><label>DAYS<input id="budget-days" type="number" min="1" max="90" value="7" /></label>
+            <label>STAY STYLE<select id="budget-stay"><option value="80000">Guesthouse (sample / person / night)</option><option value="180000" selected>Ger camp (sample / person / night)</option><option value="350000">Hotel (sample / person / night)</option><option value="0">Already arranged</option><option value="custom">Custom amount</option></select></label>
+            <label>TRANSPORT<select id="budget-transport"><option value="50000">Shared (sample / person / day)</option><option value="220000" selected>Private vehicle (sample / person / day)</option><option value="0">Already arranged</option><option value="custom">Custom amount</option></select></label>
+            <label>FOOD<select id="budget-food"><option value="35000">Simple (sample / person / day)</option><option value="70000" selected>Mixed (sample / person / day)</option><option value="130000">Flexible (sample / person / day)</option><option value="custom">Custom amount</option></select></label>
+            <label>TOURS / PERSON / TRIP<input class="budget-extra" id="budget-tours" type="number" min="0" step="1000" value="0" /></label><label>ENTRY FEES / PERSON / TRIP<input class="budget-extra" id="budget-fees" type="number" min="0" step="1000" value="0" /></label><label>ACTIVITIES / PERSON / TRIP<input class="budget-extra" id="budget-activities" type="number" min="0" step="1000" value="0" /></label><label>SHOPPING / PERSON / TRIP<input class="budget-extra" id="budget-shopping" type="number" min="0" step="1000" value="0" /></label><label>OTHER / PERSON / TRIP<input class="budget-extra" id="budget-extras" type="number" min="0" step="1000" value="0" /></label>
+            <div class="custom-costs" id="custom-costs" hidden><label>Custom stay / person / night (MNT)<input id="custom-stay" type="number" min="0" step="1000" value="180000" /></label><label>Custom transport / person / day (MNT)<input id="custom-transport" type="number" min="0" step="1000" value="220000" /></label><label>Custom food / person / day (MNT)<input id="custom-food" type="number" min="0" step="1000" value="70000" /></label></div>
+            <p class="budget-warning">Sample starting values are illustrative placeholders, not researched local prices. Edit them to match current quotes.</p>
+          </div>
+          <div class="budget-result"><span>ROUGH PLANNING TOTAL</span><strong id="budget-total">—</strong><div><span>Per traveller</span><b id="budget-person">—</b></div><div><span>Per traveller / day</span><b id="budget-daily">—</b></div><div class="fx-line"><span><b id="currency-conversion-label">MNT planning total</b>: <b id="budget-currency">Loading…</b></span><small id="fx-updated">Exchange-rate data is fetched when available.</small></div><button id="currency-retry" class="text-button" type="button">Refresh exchange rates</button></div>
+        </div>
+      </section>
+
+      <section class="guide-section section-wrap" id="guide">
+        <div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> GO WELL, GO THOUGHTFULLY</div><h2>A little know-how goes a <em>long way.</em></h2><p>General planning notes. Always confirm entry rules, advisories and operations with the relevant official source.</p></div><span class="demo-badge">VERIFY CHANGING DETAILS BEFORE TRAVEL</span></div>
+        <div class="guide-grid">
+          <article class="guide-card season-card"><span class="guide-icon">☼</span><span class="guide-label">SEASONS · GENERAL CLIMATE, NOT A FORECAST</span><h3>Four seasons, four different Mongolias</h3><div class="season-list"><p><b>Spring · Mar–May</b><span>Windy and changeable. Pack layers; conditions vary by region.</span></p><p><b>Summer · Jun–Aug</b><span>Popular travel period. Naadam is in July; dates and events vary.</span></p><p><b>Autumn · Sep–Nov</b><span>Cooler days and large day-to-night temperature swings.</span></p><p><b>Winter · Dec–Feb</b><span>Very cold in many regions. Plan specialist transport and warm gear.</span></p></div></article>
+          <article class="guide-card"><span class="guide-icon">◈</span><span class="guide-label">ENTRY · CHECK YOUR PASSPORT</span><h3>Visa &amp; official travel advice</h3><p>Visa eligibility depends on your passport, trip and current policy. Check the Mongolian immigration service and your government’s travel advisory before paying for travel.</p><a class="inline-link" href="https://immigration.gov.mn/en/" target="_blank" rel="noopener noreferrer">Mongolian Immigration Agency <span>↗</span></a><a class="inline-link guide-link" href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mongolia-travel-advisory.html" target="_blank" rel="noopener noreferrer">U.S. State Department advisory <span>↗</span></a></article>
+          <article class="guide-card"><span class="guide-icon">⌖</span><span class="guide-label">GETTING AROUND · VERIFY SCHEDULES</span><h3>Distances are part of the trip</h3><p>Long-distance travel may involve domestic flights, trains, private drivers or locally arranged vehicles. Road quality, schedules and seasonal access change—confirm with your operator.</p><a class="inline-link" href="#stay">Explore local stays &amp; services <span>↗</span></a></article>
+          <article class="guide-card"><span class="guide-icon">↗</span><span class="guide-label">TRANSPORT · NO LIVE TIMETABLES</span><h3>Plan the way between places</h3><div class="season-list"><p><b>Domestic flights</b><span>Check current routes, baggage limits and operating days with airlines.</span></p><p><b>Rail &amp; long-distance road</b><span>Confirm current timetables, road conditions, operators and seat availability directly.</span></p><p><b>City &amp; airport transfers</b><span>Arrange licensed transport and agree pickup details before departure.</span></p></div></article>
+          <article class="guide-card"><span class="guide-icon">◌</span><span class="guide-label">LOCAL CUSTOMS · ARRIVE WITH CURIOSITY</span><h3>Listen, ask, and travel lightly</h3><p>Ask permission before photographing people or private spaces, follow your host’s lead in a ger, and check local guidance around monasteries and seasonal festivals.</p><a class="inline-link" href="https://ich.unesco.org/en/RL/mongolian-traditional-customs-of-the-wedding-ceremony-01401" target="_blank" rel="noopener noreferrer">UNESCO cultural heritage reference <span>↗</span></a></article>
+          <article class="guide-card"><span class="guide-icon">⌁</span><span class="guide-label">CONNECTIVITY &amp; HELP · CHECK BEFORE YOU GO</span><h3>Stay connected, know your contacts</h3><p>SIM availability, registration and coverage vary by provider and region. Save your embassy’s current emergency details, travel insurer contacts and local emergency guidance offline.</p><a class="inline-link" href="https://www.gov.uk/foreign-travel-advice/mongolia" target="_blank" rel="noopener noreferrer">UK FCDO Mongolia travel advice <span>↗</span></a></article>
+          <article class="guide-card"><span class="guide-icon">“</span><span class="guide-label">A FEW WORDS · INFORMAL PRONUNCIATION</span><h3>Start with a hello</h3><div class="phrase-list"><p><b>Сайн байна уу</b><span>Sain baina uu · Hello</span></p><p><b>Баярлалаа</b><span>Bayarlalaa · Thank you</span></p><p><b>Тийм / Үгүй</b><span>Tiim / Ügüi · Yes / No</span></p></div><p class="small-note">Transliteration is approximate; local dialect and pronunciation vary.</p></article>
+        </div>
+        <div class="weather-notice"><span>☁</span><div><strong>Live weather is not connected.</strong><p>We won’t invent current conditions. Add an approved weather provider and API key to show forecasts for Mongolia.</p></div><a href="#about">Integration notes <span>↗</span></a></div>
+        <div class="checklist-panel" id="checklist"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> YOUR BEFORE-YOU-GO LIST</div><h3>Small things, sorted.</h3><p>Check items off; this checklist stays on this device.</p></div><div class="checklist-grid"><label><input type="checkbox" data-check="passport" /> Passport validity</label><label><input type="checkbox" data-check="visa" /> Verify visa requirements</label><label><input type="checkbox" data-check="insurance" /> Travel insurance</label><label><input type="checkbox" data-check="layers" /> Layers for changing weather</label><label><input type="checkbox" data-check="medicine" /> Personal medication</label><label><input type="checkbox" data-check="documents" /> Keep document copies</label><label><input type="checkbox" data-check="cash" /> Prepare payment options</label><label><input type="checkbox" data-check="transport" /> Confirm transport details</label><label><input type="checkbox" data-check="stay" /> Confirm accommodation</label><label><input type="checkbox" data-check="sim" /> Check roaming / local SIM</label></div><div class="checklist-footer"><span id="checklist-progress">0 of 10 ready</span><button class="text-button" id="clear-checklist" type="button">Reset checklist</button></div></div>
+      </section>
+
+      <section class="assistant-section section-wrap" id="assistant">
+        <div class="assistant-pitch"><div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE HELP, RIGHT HERE</div><h2>Meet your <em>steppe-side</em> companion.</h2><p>Ask about seasons, places or building a trip. This local demo uses simple guide prompts—it is not an AI model and cannot verify live conditions.</p><span class="demo-badge light-demo-badge">DEMO MODE · NO AI API CONNECTED</span></div>
+        <div class="assistant-widget"><div class="assistant-top"><span class="assistant-avatar">N</span><div><strong>Journey companion</strong><small>Rule-based demo · not a live agent</small></div><span class="demo-indicator">DEMO</span></div><div class="assistant-messages" id="assistant-messages" aria-live="polite"><p class="assistant-message assistant-reply">Hello, wayfinder. Ask me about planning, seasons, destinations or what to pack. I’ll share general ideas and point you toward details to verify.</p></div><div class="prompt-chips"><button type="button">When should I visit?</button><button type="button">Help me plan 7 days</button><button type="button">What should I pack?</button></div><form id="assistant-form" class="assistant-form"><label class="sr-only" for="assistant-input">Ask the demo travel assistant</label><input id="assistant-input" maxlength="400" placeholder="Ask a general travel question…" required /><button type="submit" aria-label="Send question">↗</button></form><p class="assistant-disclaimer">No message leaves this device. Not suitable for emergencies, visa decisions or live prices.</p></div>
+      </section>
+
+      <section class="journal-section section-wrap" id="journal">
+        <div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> FIELD NOTES FOR THE CURIOUS</div><h2>Stories from the <em>long way.</em></h2><p>Editorial inspiration, not customer testimonials or verified first-hand accounts.</p></div><span class="demo-badge">EDITORIAL CONCEPTS · NO CUSTOMER REVIEWS</span></div>
+        <div class="journal-grid"><article><div class="journal-image journal-one"></div><span>HIDDEN MONGOLIA · FIELD NOTE</span><h3>How to leave room for the unplanned</h3><p>A slower itinerary can make space for the conversations and unexpected stops that turn a route into a journey.</p><a href="#planner" class="inline-link">Build a little breathing room <span>↗</span></a></article><article><div class="journal-image journal-two"></div><span>CULTURE &amp; HISTORY · READING LIST</span><h3>Being a thoughtful guest in a ger</h3><p>Ask your host about local customs, photography and where to leave your shoes. Listen first; traditions vary between households.</p><a href="#guide" class="inline-link">Read the practical guide <span>↗</span></a></article><article><div class="journal-image journal-three"></div><span>TRAVEL ADVICE · SEASONAL NOTE</span><h3>The kind of packing that earns its space</h3><p>Think in layers and bring essentials suited to your own health and planned activities. Get region-specific advice before departure.</p><a href="#checklist" class="inline-link">Open the trip checklist <span>↗</span></a></article></div>
+        <div class="review-empty"><span>✳</span><p>No verified traveler reviews are published here yet. We’ll only show reviews when they can be independently attributed to a real trip.</p></div>
+      </section>
+
+      <section class="offer-section section-wrap" id="deals"><div class="offer-copy"><div class="eyebrow"><span class="eyebrow-line"></span> IDEAS FOR ANOTHER DAY</div><h2>Good journeys<br />don’t need a <em>flash sale.</em></h2><p>These are seasonal package concepts—not active deals. We do not have confirmed operator pricing, availability or discounts.</p><a class="button button-gold" href="#planner">Plan from scratch <span>↗</span></a></div><div class="offer-list"><article><span>01 · GROUP TRAVEL CONCEPT</span><h3>Share the open road</h3><p>A small-group journey, subject to a real operator and confirmed departure.</p><b>Not on sale · quote required</b></article><article><span>02 · FAMILY CONCEPT</span><h3>Room to roam together</h3><p>A flexible family itinerary with shorter travel days as a starting idea.</p><b>Not on sale · quote required</b></article><article><span>03 · SHOULDER-SEASON CONCEPT</span><h3>Find a quieter horizon</h3><p>Ask local providers about seasonal conditions before committing.</p><b>Not on sale · quote required</b></article></div></section>
+
+      <section class="support-section section-wrap" id="contact"><div class="support-copy"><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> YOUR QUESTION, YOUR NEXT STEP</div><h2>Tell us what you’re <em>dreaming up.</em></h2><p>This prototype has no email or booking backend. The form validates locally and will not transmit personal information.</p><div class="faq-list"><details><summary>Can I book or pay for a tour here?</summary><p>No. Tour cards are sample itinerary ideas only. There is no live supplier inventory, booking workflow or payment processing.</p></details><details><summary>Are your destination fees and opening hours current?</summary><p>No live fees, opening hours or availability are provided. Confirm details with the official site, local operator or venue before travel.</p></details><details><summary>Can I save my itinerary?</summary><p>Yes, the draft saves in your current browser using local storage. It is not a cloud backup and may not transfer between devices.</p></details></div></div><form class="contact-form" id="contact-form"><span class="demo-badge">LOCAL DEMO · NOT SENT</span><label for="contact-name">YOUR NAME</label><input id="contact-name" name="name" autocomplete="name" maxlength="80" placeholder="How should we address you?" required /><label for="contact-email">EMAIL ADDRESS</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required /><label for="contact-message">WHAT ARE YOU PLANNING?</label><textarea id="contact-message" name="message" maxlength="1200" placeholder="A rough idea is a good place to start…" required></textarea><button type="submit" class="button button-dark">Preview enquiry <span>↗</span></button><p class="form-feedback" id="contact-feedback" aria-live="polite">Please don’t enter sensitive personal information.</p></form></section>
+
+      <section class="about-section section-wrap" id="about">
+        <div class="about-symbol" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M60 4 112 34v52l-52 30L8 86V34L60 4Z" stroke="currentColor"/><path d="m60 23 10 27 27 10-27 10-10 27-10-27-27-10 27-10 10-27Z" fill="currentColor"/><circle cx="60" cy="60" r="8" fill="#FF7040"/></svg></div>
+        <div class="about-words"><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> THIS IS OUR KIND OF WILD</div><h2>Not just a dot on the map.<br /><em>A feeling you take home.</em></h2><p>Nomad Journey exists to make Mongolia feel a little closer, a little more human, and entirely your own. For the long-way-rounders, the quietly curious, the ones who'd rather remember how a place felt.</p><a class="inline-link" href="#top">Your journey starts here <span>↑</span></a></div>
+        <div class="about-seal"><span>MADE WITH LOVE IN</span><strong>MONGOLIA</strong><svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="18" stroke="currentColor"/><path d="M21 5v32M5 21h32M10 10l22 22m0-22L10 32" stroke="currentColor" stroke-width="1.2"/><circle cx="21" cy="21" r="3" fill="#FF7040"/></svg><span>FOR THE WAYFINDERS</span></div>
+      </section>
+
+      <section class="integration-section section-wrap" id="integration-status"><div class="platform-heading"><div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> A STRAIGHT ANSWER ABOUT THIS DEMO</div><h2>Built to be honest about <em>what’s connected.</em></h2><p>The front-end planning tools work in your browser. The service features below need a deployed, protected backend before anyone should rely on them.</p></div></div><div class="integration-grid"><article><span>NOT CONNECTED</span><strong>Accounts &amp; secure admin</strong><p>Needs a server-side authentication provider, authorization roles and database row-level security.</p></article><article><span>NOT CONNECTED</span><strong>Bookings &amp; payments</strong><p>No supplier inventory, booking submissions or card payments. Use an audited payment provider if enabled.</p></article><article><span>PARTIAL</span><strong>Live map &amp; exchange rates</strong><p>OpenStreetMap tiles/nearby named listings and indicative exchange-rate data load from public services when available.</p></article><article><span>DEMO MODE</span><strong>AI, weather, email &amp; reviews</strong><p>No AI model, weather forecast, mailing list, customer support delivery or verified reviews are connected.</p></article><article><span>PARTIAL · FOUR LANGUAGES</span><strong>Language selector</strong><p>Primary navigation and journey finder labels switch language. Detailed guide, destination, tour and form copy remains English.</p></article><article><span>LOCAL TO THIS DEVICE</span><strong>Your trip drafts &amp; saved places</strong><p>Browser storage only. Sharing adds itinerary text to the URL—avoid putting private information in your plan.</p></article></div></section>
+
+      <footer class="site-footer">
+        <div class="footer-extra"><div><strong>GO PLACES</strong><a href="#destinations">Destinations</a><a href="#tours">Sample journeys</a><a href="#travel-styles">Travel styles</a><a href="#map">Explore map</a></div><div><strong>PLAN WELL</strong><a href="#planner">Trip planner</a><a href="#budget">Budget estimator</a><a href="#guide">Travel guide</a><a href="#checklist">Before-you-go list</a></div><div><strong>READ &amp; DISCOVER</strong><a href="#stay">Stay &amp; eat directory</a><a href="#journal">Field notes</a><a href="#deals">Offer concepts</a><a href="#contact">FAQs &amp; contact</a><a href="#privacy">Privacy notes</a><a href="#terms">Terms</a><a href="#integration-status">Admin &amp; services status</a></div><div><strong>OCCASIONAL FIELD NOTES</strong><form class="newsletter-form" id="newsletter-form"><label class="sr-only" for="newsletter-email">Your email</label><input id="newsletter-email" type="email" placeholder="Email address" required /><button type="submit">Join</button></form><small id="newsletter-feedback">Prototype only · no mailing list connected</small></div></div>
+        <div class="footer-top"><a class="brand footer-brand" href="#home"><svg class="brand-mark" viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M23 3.5 41 13.8v18.4L23 42.5 5 32.2V13.8L23 3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m23 10 3.1 9.1 9.1 3.2-9.1 3.1-3.1 9.1-3.2-9.1-9.1-3.1 9.1-3.2L23 10Z" fill="currentColor"/></svg><span class="brand-type">NOMAD <span>JOURNEY</span></span></a><p>Discover Mongolia. Find your journey.</p><a class="back-top" href="#top">BACK TO THE BLUE SKY ↑</a></div>
+        <div class="footer-bottom"><span>© <span id="current-year"></span> NOMAD JOURNEY. MADE FOR THE WAYFINDERS.</span><span>PLEASE TRAVEL KINDLY. THE LAND IS SOMEONE'S HOME.</span><a href="#home">A LITTLE MORE MONGOLIA <span>↗</span></a></div>
+        <div class="footer-legal"><details id="privacy"><summary>Privacy notes</summary><p>Trip drafts, favorites and checklist items are stored in this browser only. The enquiry and newsletter forms do not transmit data. Currency conversion and OpenStreetMap listings make requests to the named third-party services; review their privacy policies. Shared trip URLs may contain the itinerary and notes you choose to share. Do not include sensitive information.</p></details><details id="terms"><summary>Prototype terms</summary><p>This is a demonstration, not a travel operator, booking agent or source of legal advice. Tour concepts, sample budget defaults, descriptions and estimated journey lengths are not offers or supplier quotes. Verify all prices, access, permits, safety conditions, schedules and entry requirements with authoritative sources and providers before travel. No live reservation, payment or support service is provided.</p></details></div>
+      </footer>
+    </main>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="auth-panel">
+        <button class="icon-button auth-close" aria-label="Close sign-in window"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <div class="auth-photo"></div><div class="auth-shade"></div>
+        <div class="auth-content">
+          <a class="brand auth-brand" href="#home"><svg class="brand-mark" viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M23 3.5 41 13.8v18.4L23 42.5 5 32.2V13.8L23 3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m23 10 3.1 9.1 9.1 3.2-9.1 3.1-3.1 9.1-3.2-9.1-9.1-3.1 9.1-3.2L23 10Z" fill="currentColor"/></svg><span class="brand-type">NOMAD <span>JOURNEY</span></span></a>
+          <div class="auth-intro"><span class="auth-kicker"><span class="live-dot"></span> THERE'S A PLACE FOR YOU OUT THERE</span><h2 id="auth-title">The way<br />back <em>starts here.</em></h2><p>Keep your favourite places close. Come back when you're ready.</p></div>
+          <div class="auth-tabs" role="tablist" aria-label="Sign in or create account"><button role="tab" id="login-tab" aria-selected="true" aria-controls="auth-form">Sign in</button><button role="tab" id="signup-tab" aria-selected="false" aria-controls="auth-form">Create an account</button></div>
+          <form id="auth-form">
+            <label class="auth-label" for="auth-email">EMAIL ADDRESS</label><input id="auth-email" name="email" type="email" placeholder="you@somewhere.com" autocomplete="email" required />
+            <label class="auth-label" for="auth-password">PASSWORD</label><div class="password-field"><input id="auth-password" name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required /><button class="password-toggle" type="button" aria-label="Show password">Show</button></div>
+            <label class="auth-terms" id="auth-terms" hidden><input type="checkbox" /><span>I agree to keep it kind and respect the places I visit.</span></label>
+            <button type="button" class="forgot-password" id="forgot-password">Forgot your password?</button>
+            <button class="button button-auth" type="submit"><span id="auth-submit-label">Sign in</span> <span>↗</span></button>
+            <p class="auth-message" id="auth-message" aria-live="polite"></p>
+          </form>
+          <p class="auth-footnote">For curious hearts, wherever they're from.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="icon-button detail-close" aria-label="Close destination details"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <div class="detail-image"></div><div class="detail-content"><span class="detail-category"></span><h2 id="detail-title"></h2><p class="detail-description"></p><div class="detail-facts"><span>⌖ <strong class="detail-location"></strong></span><span>☼ <strong class="detail-season"></strong></span><span>↗ <strong class="detail-cost"></strong></span><span>⌛ <strong class="detail-duration"></strong></span></div><div class="detail-food"><span>THINGS TO DO</span><p class="detail-activities"></p></div><div class="detail-food"><span>NEARBY PLACES</span><p class="detail-nearby"></p></div><div class="detail-food"><span>GETTING THERE &amp; LOCAL TIPS</span><p class="detail-transport"></p></div><div class="detail-actions"><button class="button button-outline-dark favorite-destination" type="button" aria-pressed="false">♡ Save place</button><a class="button button-dark detail-map-link" target="_blank" rel="noopener noreferrer">Open directions <span>↗</span></a></div></div>
+    </dialog>
+
+    <dialog class="detail-dialog enquiry-dialog" id="booking-dialog" aria-labelledby="booking-title"><button class="icon-button booking-close" aria-label="Close enquiry"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><div class="enquiry-content"><span class="demo-badge">SAMPLE TOUR · ENQUIRY PREVIEW ONLY</span><h2 id="booking-title">Start a conversation.</h2><p class="enquiry-tour-name"></p><form id="booking-form"><label for="booking-email">EMAIL ADDRESS</label><input id="booking-email" name="email" type="email" autocomplete="email" required /><label for="booking-date">PREFERRED START DATE</label><input id="booking-date" name="date" type="date" /><label for="booking-guests">TRAVELLERS</label><input id="booking-guests" name="guests" type="number" min="1" max="30" value="2" required /><label for="booking-note">WHAT WOULD MAKE IT YOURS?</label><textarea id="booking-note" name="note" maxlength="800" placeholder="Questions, hopes or accessibility considerations…"></textarea><p class="small-note">This demo does not submit or store your contact details.</p><button class="button button-gold" type="submit">Preview enquiry <span>↗</span></button><p class="form-feedback" id="booking-feedback" aria-live="polite"></p></form></div></dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
